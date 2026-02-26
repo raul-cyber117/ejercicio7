@@ -1,0 +1,490 @@
+/* -------------------------------------------------------------------------- */
+/* BLOQUE 1: Variables globales para modo claro                              */
+/* -------------------------------------------------------------------------- */
+:root {
+  /* Variables para mantener consistencia visual en toda la interfaz */
+  --bg-1: #f4fbfa;
+  --bg-2: #fff6ea;
+  --surface: #ffffff;
+  --surface-strong: rgba(255, 255, 255, 0.9);
+  --surface-border: rgba(255, 255, 255, 0.7);
+  --ink: #1f2937;
+  --ink-soft: #5b6473;
+  --line: #d9e1e8;
+  --table-head: #f8fbfc;
+  --table-head-ink: #596275;
+  --input-bg: #ffffff;
+  --shape-one: rgba(15, 118, 110, 0.35);
+  --shape-two: rgba(234, 88, 12, 0.32);
+  --accent: #0f766e;
+  --accent-strong: #0b5e58;
+  --highlight: #ea580c;
+  --danger: #dc2626;
+  --radius-lg: 20px;
+  --radius-md: 12px;
+  --shadow: 0 14px 40px rgba(15, 118, 110, 0.12);
+}
+
+/* -------------------------------------------------------------------------- */
+/* BLOQUE 2: Variables de tema oscuro (activadas con [data-theme="dark"])    */
+/* -------------------------------------------------------------------------- */
+[data-theme="dark"] {
+  --bg-1: #0f172a;
+  --bg-2: #111827;
+  --surface: #0f172a;
+  --surface-strong: rgba(17, 24, 39, 0.84);
+  --surface-border: rgba(71, 85, 105, 0.45);
+  --ink: #e5edf8;
+  --ink-soft: #a9b6ca;
+  --line: #334155;
+  --table-head: #182235;
+  --table-head-ink: #c8d4e7;
+  --input-bg: #0b1220;
+  --shape-one: rgba(14, 165, 233, 0.25);
+  --shape-two: rgba(249, 115, 22, 0.2);
+  --shadow: 0 14px 40px rgba(2, 6, 23, 0.45);
+}
+
+/* -------------------------------------------------------------------------- */
+/* BLOQUE 3: Reset base y estilos generales del body                          */
+/* -------------------------------------------------------------------------- */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Manrope", sans-serif;
+  color: var(--ink);
+  background: linear-gradient(160deg, var(--bg-1), var(--bg-2));
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* -------------------------------------------------------------------------- */
+/* BLOQUE 4: Elementos decorativos del fondo                                  */
+/* -------------------------------------------------------------------------- */
+.bg-shape {
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(8px);
+  z-index: -1;
+}
+
+.bg-shape--one {
+  width: 380px;
+  height: 380px;
+  top: -110px;
+  right: -140px;
+  background: radial-gradient(circle at center, var(--shape-one), rgba(15, 118, 110, 0.02));
+}
+
+.bg-shape--two {
+  width: 320px;
+  height: 320px;
+  bottom: -90px;
+  left: -130px;
+  background: radial-gradient(circle at center, var(--shape-two), rgba(234, 88, 12, 0.01));
+}
+
+/* -------------------------------------------------------------------------- */
+/* BLOQUE 5: Contenedor principal y encabezado                                */
+/* -------------------------------------------------------------------------- */
+.agenda {
+  width: 100%;
+  min-height: 100vh;
+  margin: 0;
+  padding: 1rem;
+  display: grid;
+  grid-template-columns: minmax(390px, 460px) 1fr;
+  grid-template-rows: auto 1fr;
+  gap: 1rem;
+  align-items: stretch;
+}
+
+.agenda__header {
+  grid-column: 1 / -1;
+  background: linear-gradient(120deg, rgba(15, 118, 110, 0.9), rgba(11, 94, 88, 0.9));
+  color: #f8fffd;
+  padding: 1.6rem 1.8rem;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+  animation: rise-in 0.55s ease both;
+}
+
+/* -------------------------------------------------------------------------- */
+/* BLOQUE 6: Controles del header (texto y boton de tema)                     */
+/* -------------------------------------------------------------------------- */
+.header-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem;
+}
+
+.theme-toggle {
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 999px;
+  padding: 0.4rem 0.85rem;
+  background: rgba(255, 255, 255, 0.14);
+  color: #f7fffd;
+  font: inherit;
+  font-size: 0.84rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.theme-toggle:hover {
+  background: rgba(255, 255, 255, 0.24);
+  transform: translateY(-1px);
+}
+
+/* -------------------------------------------------------------------------- */
+/* BLOQUE 7: Tarjetas/paneles de formulario y listado                         */
+/* -------------------------------------------------------------------------- */
+.agenda__header h1 {
+  margin: 0.4rem 0;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: clamp(1.7rem, 2.8vw, 2.35rem);
+  line-height: 1.1;
+}
+
+.agenda__header p {
+  margin: 0.2rem 0 0;
+  color: #daf9f4;
+}
+
+.eyebrow {
+  margin: 0;
+  display: inline-block;
+  padding: 0.3rem 0.7rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: #f4fffd;
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.panel {
+  background: var(--surface-strong);
+  border: 1px solid var(--surface-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(4px);
+  padding: 1.25rem;
+  animation: rise-in 0.55s ease both;
+  min-height: 0;
+}
+
+.panel--form {
+  animation-delay: 0.08s;
+  overflow: auto;
+}
+
+.panel--list {
+  animation-delay: 0.16s;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.panel--list .table-wrap {
+  flex: 1;
+  min-height: 0;
+}
+
+/* -------------------------------------------------------------------------- */
+/* BLOQUE 8: Formulario y campos                                              */
+/* -------------------------------------------------------------------------- */
+h2 {
+  margin: 0 0 1rem;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 1.28rem;
+}
+
+form {
+  display: grid;
+  gap: 0.7rem;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.7rem;
+}
+
+.field {
+  display: grid;
+  gap: 0.36rem;
+}
+
+.field--full {
+  grid-column: 1 / -1;
+}
+
+label {
+  font-weight: 700;
+  font-size: 0.92rem;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--input-bg);
+  color: var(--ink);
+  font: inherit;
+  padding: 0.7rem 0.8rem;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 4px rgba(15, 118, 110, 0.14);
+}
+
+input::placeholder {
+  color: #9aa3b2;
+}
+
+textarea {
+  resize: vertical;
+  min-height: 88px;
+}
+
+/* -------------------------------------------------------------------------- */
+/* BLOQUE 9: Botones de acciones del formulario                               */
+/* -------------------------------------------------------------------------- */
+.form-actions {
+  display: flex;
+  gap: 0.6rem;
+  margin-top: 0.2rem;
+}
+
+.btn {
+  border: none;
+  border-radius: 999px;
+  padding: 0.62rem 1rem;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.15s ease, filter 0.2s ease, background 0.2s ease;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+}
+
+.btn:active {
+  transform: translateY(0);
+}
+
+.btn--primary {
+  background: var(--accent);
+  color: #fff;
+}
+
+.btn--primary:hover {
+  background: var(--accent-strong);
+}
+
+.btn--ghost {
+  background: rgba(234, 88, 12, 0.12);
+  color: var(--highlight);
+}
+
+.btn--ghost:hover {
+  filter: brightness(0.95);
+}
+
+/* -------------------------------------------------------------------------- */
+/* BLOQUE 10: Mensajes de estado e indicadores de lista                       */
+/* -------------------------------------------------------------------------- */
+.status-message {
+  min-height: 1.25rem;
+  margin-top: 0.75rem;
+  color: var(--ink-soft);
+  font-size: 0.9rem;
+}
+
+.status-message.success {
+  color: var(--accent-strong);
+}
+
+.status-message.error {
+  color: var(--danger);
+}
+
+.list-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem;
+  margin-bottom: 0.8rem;
+}
+
+.list-head h2 {
+  margin: 0;
+}
+
+.counter {
+  padding: 0.28rem 0.7rem;
+  border-radius: 999px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--accent-strong);
+  background: rgba(15, 118, 110, 0.13);
+}
+
+/* -------------------------------------------------------------------------- */
+/* BLOQUE 11: Tabla de contactos y celdas                                     */
+/* -------------------------------------------------------------------------- */
+.table-wrap {
+  width: 100%;
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 1380px;
+  background: var(--surface);
+}
+
+th,
+td {
+  text-align: left;
+  padding: 0.72rem 0.75rem;
+  border-bottom: 1px solid #edf1f5;
+  vertical-align: middle;
+}
+
+thead th {
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  background: var(--table-head);
+  color: var(--table-head-ink);
+}
+
+tbody tr:hover {
+  background: rgba(148, 163, 184, 0.08);
+}
+
+.empty-row td {
+  text-align: center;
+  color: var(--ink-soft);
+  padding: 1rem 0.75rem;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  background: rgba(15, 118, 110, 0.14);
+  color: var(--accent-strong);
+}
+
+/* -------------------------------------------------------------------------- */
+/* BLOQUE 12: Botones de accion por fila (editar/eliminar)                    */
+/* -------------------------------------------------------------------------- */
+.row-actions {
+  display: flex;
+  gap: 0.45rem;
+}
+
+.action-btn {
+  border: none;
+  border-radius: 10px;
+  padding: 0.35rem 0.6rem;
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.action-btn.edit {
+  color: #155e75;
+  background: rgba(8, 145, 178, 0.13);
+}
+
+.action-btn.delete {
+  color: #991b1b;
+  background: rgba(220, 38, 38, 0.12);
+}
+
+.action-btn:hover {
+  filter: brightness(0.95);
+}
+
+/* -------------------------------------------------------------------------- */
+/* BLOQUE 13: Animacion de entrada                                             */
+/* -------------------------------------------------------------------------- */
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* -------------------------------------------------------------------------- */
+/* BLOQUE 14: Reglas responsive para tablet y movil                           */
+/* -------------------------------------------------------------------------- */
+@media (max-width: 980px) {
+  .agenda {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto 1fr;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .agenda {
+    width: 100%;
+    min-height: 100vh;
+    margin: 0;
+    padding: 0.7rem;
+    gap: 0.9rem;
+  }
+
+  .agenda__header,
+  .panel {
+    padding: 1rem;
+  }
+
+  .header-top {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .form-actions {
+    flex-wrap: wrap;
+  }
+
+  .btn {
+    flex: 1 1 160px;
+    text-align: center;
+  }
+}
